@@ -1,0 +1,54 @@
+schema_version: 1
+name: sesamex-nx3-nx5-superglue
+display_name: SuperGlue
+version: 1.1.0
+license: MIT
+task: feature-matching
+description: SuperGlue indoor/outdoor feature matching models deployed on Black Sesame
+  NX-3000 (A1000) and NX-5000 (C1200).
+platforms:
+- id: a1000
+  board: NX-3000
+  chip: A1000
+- id: c1200
+  board: NX-5000
+  chip: C1200
+compatibility:
+  runtime: libbsnnrt 0.13.x
+  python_bindings: pybsnn 0.2.0+0.13.0
+conversion:
+  readme: conversion/README.md
+  configs:
+    a1000:
+    - conversion/configs/a1000/superglue_indoor_part1_a1000.yaml
+    - conversion/configs/a1000/superglue_indoor_part2_a1000.yaml
+    - conversion/configs/a1000/superglue_outdoor_part1_a1000.yaml
+    - conversion/configs/a1000/superglue_outdoor_part2_a1000.yaml
+    c1200:
+    - conversion/configs/c1200/superglue_indoor_part1_c1200.yaml
+    - conversion/configs/c1200/superglue_indoor_part2_c1200.yaml
+    - conversion/configs/c1200/superglue_outdoor_part1_c1200.yaml
+    - conversion/configs/c1200/superglue_outdoor_part2_c1200.yaml
+models:
+  a1000:
+  - model/a1000/superglue_indoor-part1-a1000
+  - model/a1000/superglue_indoor-part2-a1000
+  - model/a1000/superglue_outdoor-part1-a1000
+  - model/a1000/superglue_outdoor-part2-a1000
+  c1200:
+  - model/c1200/superglue_indoor-part1-c1200
+  - model/c1200/superglue_indoor-part2-c1200
+  - model/c1200/superglue_outdoor-part1-c1200
+  - model/c1200/superglue_outdoor-part2-c1200
+runtime:
+  python:
+    dir: runtime/python
+    demos:
+    - runtime/python/pybsnn_demo.py
+  cpp:
+    dir: runtime/cpp
+    build_script: runtime/cpp/build.sh
+    run_script: runtime/cpp/run_demo.sh
+evaluator:
+  readme: evaluator/README.md
+test_data: test_data

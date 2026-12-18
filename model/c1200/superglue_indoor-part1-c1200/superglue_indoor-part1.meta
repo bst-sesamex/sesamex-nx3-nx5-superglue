@@ -1,0 +1,288 @@
+{
+  "name": "superglue_indoor-part1",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "C1200",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 3329003110,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 8,
+    "tensor_0": {
+      "name": "rf_000_DMA_IN_000_ts",
+      "tensor_name": "kpts0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        3.0517578125e-05
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          2,
+          512,
+          1,
+          1
+        ],
+        "pitch": [
+          16,
+          512,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_1": {
+      "name": "rf_001_DMA_IN_000_ts",
+      "tensor_name": "kpts1",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        3.0517578125e-05
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          2,
+          512,
+          1,
+          1
+        ],
+        "pitch": [
+          16,
+          512,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_2": {
+      "name": "rf_000_DMA_IN_001_ts",
+      "tensor_name": "scores0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        3.0517578125e-05
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          1,
+          512,
+          1,
+          1
+        ],
+        "pitch": [
+          16,
+          512,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_3": {
+      "name": "rf_001_DMA_IN_001_ts",
+      "tensor_name": "scores1",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        3.0517578125e-05
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          1,
+          512,
+          1,
+          1
+        ],
+        "pitch": [
+          16,
+          512,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_4": {
+      "name": "rf_004_DMA_IN_000_ts",
+      "tensor_name": "desc0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.00390625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          256,
+          512,
+          1,
+          1
+        ],
+        "pitch": [
+          256,
+          512,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_5": {
+      "name": "rf_004_DMA_IN_001_ts",
+      "tensor_name": "desc1",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.00390625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          256,
+          512,
+          1,
+          1
+        ],
+        "pitch": [
+          256,
+          512,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_6": {
+      "name": "ddr_rf_mask0_ts",
+      "tensor_name": "mask0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.0009765625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          512,
+          1,
+          1,
+          1
+        ],
+        "pitch": [
+          512,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "tensor_7": {
+      "name": "ddr_rf_mask1_ts",
+      "tensor_name": "mask1",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.0009765625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          512,
+          1,
+          1,
+          1
+        ],
+        "pitch": [
+          512,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_186_ADD_003_ts",
+      "tensor_name": "desc_out",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.000244140625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          256,
+          512,
+          2,
+          1
+        ],
+        "pitch": [
+          256,
+          512,
+          2,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 47972352
+  },
+  "weight": {
+    "size": 6741504
+  },
+  "task_num": 153,
+  "dag": {
+    "size": 38016
+  }
+}

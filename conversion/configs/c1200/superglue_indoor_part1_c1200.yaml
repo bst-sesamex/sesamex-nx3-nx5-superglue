@@ -1,0 +1,78 @@
+device_engine: C1200
+model_name: superglue_indoor-part1
+model_path: ./assets/superglue/superglue_indoor_kpts_512_part1.onnx
+result_dir: ./output/superglue_indoor_part1_c1200
+net_batch_size: 1
+priority_range: 100-700, 1300, 1500
+resume_from_breakpoint: true
+enable_dsp_custom: false
+enable_static_dag: true
+save_output_level: 1
+
+calibration_method: kl
+quantization_method: weight_perchannel_kl
+accuracy_level: 2
+size_limit: 50
+
+inputs:
+- name: kpts0
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/kpts0
+  non_image_input: true
+- name: kpts1
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/kpts1
+  non_image_input: true
+- name: scores0
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/scores0
+  non_image_input: true
+- name: scores1
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/scores1
+  non_image_input: true
+- name: desc0
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/desc0
+  non_image_input: true
+- name: desc1
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/desc1
+  non_image_input: true
+- name: mask0
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/mask0
+  non_image_input: true
+- name: mask1
+  data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/superglue/mask1
+  non_image_input: true
+
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  accuracy_level: 2
+  quantization_method: weight_perchannel_kl
+  calibration_method: kl
+  size_limit: 50
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  memory_auto_management: true
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1300
+  eval_all_tensors: true
+  eval_size_limit: 1
+  stage_name: quantization_evaluation_stage
+- priority: 1500
+  stage_name: userland_stage

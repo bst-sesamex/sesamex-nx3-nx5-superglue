@@ -23,7 +23,7 @@ python3 runtime/cpp/tools/dump_features.py \
 | `image0_prepared.png` / `image1_prepared.png` | 与关键点坐标对齐的预处理图；板端 `--img0/--img1` 必须使用该图 |
 
 ## SDK 交叉编译
-在 Aura C1200 SDK Docker 容器（`C1200 SDK`）或 Kalos A1000 SDK Docker 容器（`A1000 SDK`）中执行交叉编译：
+在 NX-5000-D16-M SDK Docker 容器（`C1200 SDK`）或 NX-3000-D08-M SDK Docker 容器（`A1000 SDK`）中执行交叉编译：
 ```bash
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
@@ -33,8 +33,8 @@ python3 runtime/cpp/tools/dump_features.py \
 
 | 编译产物 | 说明 |
 | :--- | :--- |
-| `../prebuild/superglue-c1200` | Aura C1200 板端 AArch64 可执行文件 |
-| `../prebuild/superglue-a1000` | Kalos A1000 板端 AArch64 可执行文件 |
+| `../prebuild/superglue-c1200` | NX-5000-D16-M 板端 AArch64 可执行文件 |
+| `../prebuild/superglue-a1000` | NX-3000-D08-M 板端 AArch64 可执行文件 |
 
 > 切换板端 `libbsnnrt.so` 运行时版本后请重新编译，确保 `usr/include/bsnn.h` 与板端运行时一致。
 
@@ -44,7 +44,7 @@ python3 runtime/cpp/tools/dump_features.py \
 ```bash
 cd runtime/cpp
 
-# 运行 superglue_outdoor 并保存可视化结果（Kalos A1000 将 c1200 替换为 a1000）
+# 运行 superglue_outdoor 并保存可视化结果（NX-3000-D08-M 将 c1200 替换为 a1000）
 sh run_demo.sh c1200 outdoor --save 1
 sh run_demo.sh a1000 outdoor --save 1
 

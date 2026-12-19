@@ -2,7 +2,7 @@ English | [简体中文](./README_cn.md)
 
 # SuperGlue Model Conversion
 
-This document describes the conversion workflow for SuperGlue (`superglue_outdoor` and `superglue_indoor`) on Black Sesame Aura (C1200) and Kalos (A1000). Model conversion consists of three steps: Export Static 2-Stage ONNX → Prepare Calibration Data → Quantized Compilation with `bstnnx_run`.
+This document describes the conversion workflow for SuperGlue (`superglue_outdoor` and `superglue_indoor`) on SesameX NX-5000-D16-M and NX-3000-D08-M. Model conversion consists of three steps: Export Static 2-Stage ONNX → Prepare Calibration Data → Quantized Compilation with `bstnnx_run`.
 
 ## Published Models
 | Model | Inputs | Output | Runtime Format |
@@ -29,7 +29,7 @@ The archived static-shape, NPU-optimized ONNX graphs and original PyTorch weight
 Key NPU-friendly graph transformations applied during export (mathematically exact FP32 equivalence, cosine similarity `1.000000`):
 1. **Batch-packed 2D Attention**: Pairs image 0 and image 1 along `H=2` (`[1, 256, 2, 512]`), folding all `Conv1d + BN1d` into `Conv2d(1x1)` and running all 8 heads (`2x4`) in one batched op.
 2. **Zero `DspTranspose` Rewrite**: Replaces `Transpose(0, 2, 1, 3)` inside multi-head attention with `Split + Reshape + Concat`, eliminating all 72 `DspTranspose` nodes.
-3. **Residual-Stream SmoothQuant + CLE**: Migrates activation channel outliers across residual layers into weights while clamping weights `< 3.5` (below C1200's INT8 weight ceiling).
+3. **Residual-Stream SmoothQuant + CLE**: Migrates activation channel outliers across residual layers into weights while clamping weights `< 3.5` (below NX-5000-D16-M's INT8 weight ceiling).
 4. **2-Stage Partition (`0..9`, `9..18`)**: Keeps each subgraph well within BSTNNX 8.3.1's 256-DAG hardware limit (~150 tasks/stage) and passes a single INT16 `desc` tensor (`512 KB`) across stages.
 
 ### Step 2: Prepare Calibration Data
@@ -37,10 +37,10 @@ Key NPU-friendly graph transformations applied during export (mathematically exa
 2. After compiling `part1`, generate `part2` `desc` calibration samples under `./calibration_npys/superglue_part2_{outdoor,indoor}/desc/` by running `part1` on the same 115 samples and applying `part1`'s INT16 output quantization scale (`0.000244140625`) so `part2` calibrates on exact hardware-matched intermediate activations.
 
 ### Step 3: Quantized Compilation with `bstnnx_run` (BSTNNX 8.3.1)
-Run inside the BSTNNX 8.3.1 Docker container (matches Aura C1200 and Kalos A1000 board runtime `libbsnnrt.so v0.13.0` / firmware `master-v8.0.0`):
+Run inside the BSTNNX 8.3.1 Docker container (matches NX-5000-D16-M and NX-3000-D08-M board runtime `libbsnnrt.so v0.13.0` / firmware `master-v8.0.0`):
 ```shell
 cd conversion
-# Aura C1200 (replace configs/c1200/..._c1200.yaml with configs/a1000/..._a1000.yaml for Kalos A1000)
+# NX-5000-D16-M (replace configs/c1200/..._c1200.yaml with configs/a1000/..._a1000.yaml for NX-3000-D08-M)
 bstnnx_run --config configs/c1200/superglue_outdoor_part1_c1200.yaml
 # Generate ./calibration_npys/superglue_part2_outdoor/desc/ from part1 outputs
 bstnnx_run --config configs/c1200/superglue_outdoor_part2_c1200.yaml

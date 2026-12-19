@@ -23,7 +23,7 @@ Use the four files in `exported_features/` as a set.
 | `image0_prepared.png` / `image1_prepared.png` | Prepared images matching feature coordinates; `--img0/--img1` on board must use these |
 
 ## SDK Cross-Compilation
-Cross-compile inside the Aura C1200 SDK Docker container (`C1200 SDK`) or Kalos A1000 SDK Docker container (`A1000 SDK`):
+Cross-compile inside the NX-5000-D16-M SDK Docker container (`C1200 SDK`) or NX-3000-D08-M SDK Docker container (`A1000 SDK`):
 ```bash
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
@@ -33,8 +33,8 @@ Cross-compile inside the Aura C1200 SDK Docker container (`C1200 SDK`) or Kalos 
 
 | Artifact | Description |
 | :--- | :--- |
-| `../prebuild/superglue-c1200` | AArch64 ELF executable for Aura C1200 boards |
-| `../prebuild/superglue-a1000` | AArch64 ELF executable for Kalos A1000 boards |
+| `../prebuild/superglue-c1200` | AArch64 ELF executable for NX-5000-D16-M boards |
+| `../prebuild/superglue-a1000` | AArch64 ELF executable for NX-3000-D08-M boards |
 
 > Always rebuild after switching `libbsnnrt.so` runtime versions; `usr/include/bsnn.h` must match the on-board runtime.
 
@@ -44,7 +44,7 @@ Option 1 — Run directly from the repository layout (auto-locates `../prebuild/
 ```bash
 cd runtime/cpp
 
-# Run superglue_outdoor and save visualization (replace c1200 with a1000 on Kalos A1000)
+# Run superglue_outdoor and save visualization (replace c1200 with a1000 on NX-3000-D08-M)
 sh run_demo.sh c1200 outdoor --save 1
 sh run_demo.sh a1000 outdoor --save 1
 
